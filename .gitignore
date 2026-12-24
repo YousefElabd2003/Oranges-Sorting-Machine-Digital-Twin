@@ -17,3 +17,13 @@ CMakeUserPresets.json
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #cmake-build-*
+
+# Python / uv / Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+
+# SQLite databases (large binary files > GitHub limits; regenerated locally via uv run)
+*.db
+*.db-shm
+*.db-wal
