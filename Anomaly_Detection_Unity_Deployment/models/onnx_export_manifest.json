@@ -1,0 +1,47 @@
+{
+  "onnx_file": "if_solenoid.onnx",
+  "onnx_sha256": "67D642D69C8C67BE62F9CA58E34468B7DEAAC8E338E1669AB4967BA256039CBC",
+  "onnx_size_bytes": 886819,
+  "opset_imports": {
+    "ai.onnx.ml": 3,
+    "ai.onnx": 15
+  },
+  "operators": [
+    "ai.onnx.ml:LabelEncoder",
+    "ai.onnx.ml:TreeEnsembleRegressor",
+    "ai.onnx:Add",
+    "ai.onnx:Cast",
+    "ai.onnx:Div",
+    "ai.onnx:Equal",
+    "ai.onnx:Gather",
+    "ai.onnx:Greater",
+    "ai.onnx:Less",
+    "ai.onnx:Log",
+    "ai.onnx:Max",
+    "ai.onnx:Mul",
+    "ai.onnx:Neg",
+    "ai.onnx:Pow",
+    "ai.onnx:Reshape",
+    "ai.onnx:Sum"
+  ],
+  "has_scaler_or_imputer_inside_onnx": false,
+  "unity_sentis_compatible": false,
+  "unity_sentis_unsupported_ops": [
+    "ai.onnx.ml:LabelEncoder",
+    "ai.onnx.ml:TreeEnsembleRegressor"
+  ],
+  "selected_runtime": "Microsoft.ML.OnnxRuntime (C# offline)",
+  "onnx_input_name": "float_input",
+  "onnx_score_output_name": "scores",
+  "score_transform": "negate_scores",
+  "parity_check": {
+    "n_valid_rows_tested": 165680,
+    "max_abs_diff_vs_db": 2.0898466634999835e-07,
+    "p99_abs_diff_vs_db": 1.5392942525616021e-07,
+    "mean_abs_diff_vs_db": 2.3776101578646782e-08,
+    "max_abs_diff_vs_fresh_py": 2.0898466634999835e-07,
+    "raw_status_flips": 0,
+    "raw_status_agreement_pct": 100.0,
+    "flip_examples": []
+  }
+}

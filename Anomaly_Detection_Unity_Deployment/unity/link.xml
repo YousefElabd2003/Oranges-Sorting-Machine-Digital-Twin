@@ -1,0 +1,7 @@
+<linker>
+  <!-- Preserve SolenoidAnomalyCore reflection/serialization types under Unity IL2CPP stripping -->
+  <assembly fullname="SolenoidAnomalyCore" preserve="all" />
+  <!-- Preserve ONNX Runtime managed bindings and native P/Invoke marshalers under IL2CPP -->
+  <assembly fullname="Microsoft.ML.OnnxRuntime" preserve="all" />
+  <assembly fullname="System.Text.Json" preserve="all" />
+</linker>

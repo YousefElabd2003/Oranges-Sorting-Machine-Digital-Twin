@@ -1,0 +1,27 @@
+{
+  "total_records": 600901,
+  "total_ticks": 1441,
+  "mode_a_wall_seconds": 108.5234513,
+  "mode_a_throughput_rec_per_s": 5537.061278477788,
+  "mode_b_wall_seconds": 100.4133511,
+  "deterministic": true,
+  "mode_b_exact_status_match": true,
+  "peak_working_set_mb": 451.46875,
+  "managed_memory_mb": 342,
+  "onnx_batch_ms": {
+    "count": 1438,
+    "mean": 15.769106536856734,
+    "p50": 15.2466,
+    "p95": 18.039039999999996,
+    "p99": 27.43538199999989,
+    "max": 50.5722
+  },
+  "full_tick_ms": {
+    "count": 1441,
+    "mean": 16.849394795281032,
+    "p50": 16.2789,
+    "p95": 19.5436,
+    "p99": 29.206279999999975,
+    "max": 57.6654
+  }
+}

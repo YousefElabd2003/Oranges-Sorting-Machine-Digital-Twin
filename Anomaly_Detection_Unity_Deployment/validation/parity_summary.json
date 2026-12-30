@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "checks": {
+    "stage1_machine_state": {
+      "passed": true,
+      "detail": "rows py=2882 cs=2882, state_exact=True, max_pos_diff=0.000e+00 cups"
+    },
+    "stage2_sensor_hit_matching": {
+      "passed": true,
+      "detail": "rows py=24449 cs=24449, status_exact=True, decision_id_exact=True, mismatches=0"
+    },
+    "stage3_ejection_outcomes": {
+      "passed": true,
+      "detail": "rows py=562962 cs=562962, label_exact=True (diffs=0), status_exact=True, max_obs_t_diff=0 ms"
+    },
+    "stage4_features_and_detectors": {
+      "passed": true,
+      "detail": "valid_rows py=165680 cs=165680, key_exact=True, max_diff(mr5=0.00e+00, peer=0.00e+00, cusum_f=0.00e+00, cusum_s=0.00e+00, if=2.09e-07), update_status_mismatches=0"
+    },
+    "stage5_final_144_rankings": {
+      "passed": true,
+      "detail": "count=144/144, current_status_exact=True, hist_max_exact=True, op_flag_exact=True, first_flagged_t_ms_exact=True"
+    }
+  }
+}
