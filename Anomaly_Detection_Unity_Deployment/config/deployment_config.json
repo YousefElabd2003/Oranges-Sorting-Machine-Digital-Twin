@@ -1,0 +1,125 @@
+{
+  "pipeline_version": "solenoid_ad_v3.0",
+  "random_state": 42,
+  "machine": {
+    "n_lanes": 6,
+    "outlets_per_lane": 24,
+    "total_solenoids": 144,
+    "cup_index_min": 1,
+    "cup_index_max": 2047,
+    "nominal_belt_speed_cps": 8.0,
+    "decision_offset_cups": 4,
+    "lane_end_sensor_offset_cups": 110,
+    "expected_decision_to_sensor_cups": 106.0,
+    "distance_tolerance_cups": 4.0,
+    "pruning_safety_margin_cups": 10.0
+  },
+  "streaming": {
+    "default_max_lateness_ms": 2000,
+    "update_step_s": 10,
+    "window_short_s": 60,
+    "window_primary_s": 300,
+    "window_long_s": 900,
+    "reference_period_s": 3600.0
+  },
+  "gating": {
+    "min_obs_1m": 5,
+    "min_obs_5m": 20,
+    "min_obs_15m": 40,
+    "min_total_obs": 50,
+    "min_history_bins": 2,
+    "min_mad_floor": 0.005,
+    "mad_p_floor": 0.005,
+    "operational_freq_z_thresh": 4.0
+  },
+  "preprocessing": {
+    "peer_features": [
+      "miss_rate_1m",
+      "miss_rate_5m",
+      "miss_rate_15m",
+      "max_consec_misses_5m",
+      "trend_1m_vs_15m",
+      "peer_mad_zscore_5m"
+    ],
+    "medians": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scaler_center": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scaler_scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "single_pass_in_csharp": true
+  },
+  "rule_based": {
+    "warn_rate": 0.05,
+    "warn_wilson_lb": 0.02,
+    "crit_rate": 0.2,
+    "crit_wilson_lb": 0.1
+  },
+  "cusum": {
+    "fleet_mu_prior": 0.01,
+    "mu_floor": 0.01,
+    "self_baseline_max_mu": 0.05,
+    "slack_k": 0.03,
+    "warn_h": 5.0,
+    "crit_h": 10.0,
+    "cap": 25.0
+  },
+  "isolation_forest": {
+    "onnx_model_file": "if_solenoid.onnx",
+    "onnx_input_name": "float_input",
+    "onnx_output_names": [
+      "label",
+      "scores"
+    ],
+    "sklearn_offset": -0.5,
+    "score_transform": "negate_scores",
+    "thresholds": {
+      "base": -0.1621807983059948,
+      "warn": 0.15634079030252332,
+      "crit": 0.3082576954449203
+    },
+    "onnx_score_output_name": "scores"
+  },
+  "fusion_and_persistence": {
+    "weight_rule": 0.3333333333333333,
+    "weight_cusum": 0.3333333333333333,
+    "weight_if": 0.3333333333333333,
+    "persist_duration_s": 60.0,
+    "persist_min_distinct_obs": 15,
+    "persist_min_distinct_misses_warn": 2,
+    "persist_min_distinct_misses_crit": 3,
+    "fusion_crit_min_rate_5m": 0.05,
+    "initiating_bin_included_once": true,
+    "reset_pending_on_clear": true
+  },
+  "recovery": {
+    "duration_s": 180.0,
+    "min_distinct_obs": 60,
+    "rate_thresh": 0.02,
+    "stale_evidence_s": 180.0,
+    "inactivity_advances_recovery": false
+  },
+  "source_artifacts_sha256": {
+    "if_solenoid.joblib": "1399C5EEB81DB847EE5C827AA5DF31230DD9C2E9EEE8067E1147CC89A563FEB8",
+    "scaler_solenoid.joblib": "6A87B562908F7BEED70AD629F6AC54D859B278546DC19EA4740C78EC5C4806EF",
+    "if_solenoid.onnx": "67D642D69C8C67BE62F9CA58E34468B7DEAAC8E338E1669AB4967BA256039CBC"
+  }
+}
